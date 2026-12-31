@@ -27,6 +27,16 @@ async function seed(): Promise<void> {
     return;
   }
 
+  const realNeighbors = await sql<{ id: string }>("select id from users where is_sample = false limit 1");
+  const realListings = await sql<{ id: string }>("select id from listings where is_sample = false limit 1");
+  if (realNeighbors[0] || realListings[0]) {
+    await sql(
+      `insert into app_meta (key, value) values ('samples_seeded', 'yes')
+       on conflict (key) do nothing`,
+    );
+    return;
+  }
+
   const config = loadSiteConfig();
   const countyFips = config.homeCountyFips;
   if (!countyFips) {

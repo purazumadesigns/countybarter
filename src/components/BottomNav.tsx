@@ -62,6 +62,9 @@ export function BottomNav() {
             </span>
             {item.label}
             {item.href === "/messages" && unread > 0 ? <span className="dot">{unread > 9 ? "9+" : unread}</span> : null}
+            {item.href === "/me" && me.isOrganizer && (me.pendingCount ?? 0) > 0 ? (
+              <span className="dot">{(me.pendingCount ?? 0) > 9 ? "9+" : me.pendingCount}</span>
+            ) : null}
           </Link>
         );
       })}

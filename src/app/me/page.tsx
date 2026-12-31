@@ -9,11 +9,22 @@ import { api, uploadPhoto } from "@/lib/client";
 import { InstallButton } from "@/components/InstallApp";
 import { NameWithBadge } from "@/components/OrganizerBadge";
 
-type Listing = { id: string; title: string; kind: string; isSample: boolean };
+type Listing = { id: string; title: string; kind: string; isSample: boolean; reviewStatus?: string; reviewNote?: string | null };
+
+type PendingListing = {
+  id: string;
+  title: string;
+  description: string;
+  ownerName: string;
+  reviewReason?: string | null;
+};
 
 export default function MePage() {
   const { me, refresh } = useMe();
   const [listings, setListings] = useState<Listing[]>([]);
+  const [pending, setPending] = useState<PendingListing[]>([]);
+  const [rejectNotes, setRejectNotes] = useState<Record<string, string>>({});
+  const [trustPoster, setTrustPoster] = useState<Record<string, boolean>>({});
   const [bio, setBio] = useState("");
   const [name, setName] = useState("");
   const [picking, setPicking] = useState(false);
@@ -26,6 +37,10 @@ export default function MePage() {
     setName(me.displayName);
     api<{ listings: Listing[] }>("/api/listings?mine=1")
       .then((data) => setListings(data.listings))
+      .catch((err: Error) => setError(err.message));
+    if (!me.isOrganizer) return;
+    api<{ listings: PendingListing[] }>("/api/organizer/pending")
+      .then((data) => setPending(data.listings))
       .catch((err: Error) => setError(err.message));
   }, [me]);
 
@@ -71,6 +86,26 @@ export default function MePage() {
     window.location.href = "/";
   }
 
+  async function review(id: string, action: "approve" | "reject") {
+    try {
+      await api("/api/organizer/pending", {
+        method: "POST",
+        body: JSON.stringify({
+          id,
+          action,
+          note: rejectNotes[id] ?? "",
+          trust: action === "approve" ? trustPoster[id] !== false : false,
+        }),
+      });
+      setNote(action === "approve" ? "Listing approved." : "Listing rejected.");
+      const data = await api<{ listings: PendingListing[] }>("/api/organizer/pending");
+      setPending(data.listings);
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save that review.");
+    }
+  }
+
   return (
     <main className="page">
       <h1>My profile</h1>
@@ -114,6 +149,10 @@ export default function MePage() {
             {item.kind === "have" ? "HAVE" : "WANT"}
           </span>
           <h2>{item.title}</h2>
+          {item.reviewStatus === "pending" ? <span className="badge badge-pending">Waiting for review</span> : null}
+          {item.reviewStatus === "rejected" ? (
+            <p className="muted">Not posted{item.reviewNote ? `: ${item.reviewNote}` : "."}</p>
+          ) : null}
         </Link>
       ))}
 
@@ -123,6 +162,48 @@ export default function MePage() {
           <Link className="btn btn-secondary" href="/help-sign-in">
             Help a neighbor sign in
           </Link>
+        ) : null}
+        {me.isOrganizer ? (
+          <section>
+            <h2>
+              Posts waiting for review
+              {pending.length > 0 ? <span className="review-count">{pending.length}</span> : null}
+            </h2>
+            {pending.length === 0 ? <p className="muted">No posts are waiting.</p> : null}
+            {pending.map((item) => (
+              <div key={item.id} className="card">
+                <p className="muted">{item.ownerName}</p>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
+                {item.reviewReason ? <p className="muted">{item.reviewReason}</p> : null}
+                <label className="switch">
+                  <input
+                    type="checkbox"
+                    checked={trustPoster[item.id] !== false}
+                    onChange={(e) => setTrustPoster((current) => ({ ...current, [item.id]: e.target.checked }))}
+                  />
+                  Trust this neighbor for future posts
+                </label>
+                <label className="field">
+                  Note if you reject (optional)
+                  <input
+                    type="text"
+                    value={rejectNotes[item.id] ?? ""}
+                    onChange={(e) => setRejectNotes((current) => ({ ...current, [item.id]: e.target.value }))}
+                    maxLength={240}
+                  />
+                </label>
+                <div className="stack">
+                  <button className="btn btn-primary" type="button" onClick={() => review(item.id, "approve")}>
+                    Approve
+                  </button>
+                  <button className="btn btn-danger" type="button" onClick={() => review(item.id, "reject")}>
+                    Reject
+                  </button>
+                </div>
+              </div>
+            ))}
+          </section>
         ) : null}
         <Link className="btn btn-secondary" href="/about">
           About County Barter

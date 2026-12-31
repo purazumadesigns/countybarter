@@ -18,6 +18,13 @@ export default function GuidelinesPage() {
         About {site.appName}
       </Link>
       <div className="card">
+        <h2>Neighbors sharing and bartering</h2>
+        <p>
+          {site.appName} is for neighbors sharing and bartering. Ads and business promotion do not belong here. New posts
+          may be briefly reviewed by the local organizer.
+        </p>
+      </div>
+      <div className="card">
         <h2>Be honest</h2>
         <p>Describe what you have or want in plain words. Do not promise what you cannot do.</p>
       </div>

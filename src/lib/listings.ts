@@ -1,6 +1,7 @@
 import { sql } from "@/lib/db";
 import { countyLabel } from "@/lib/geo";
 import { categoryLabel } from "@/lib/categories";
+import type { SessionUser } from "@/lib/auth";
 
 export type ListingRow = {
   id: string;
@@ -18,9 +19,14 @@ export type ListingRow = {
   display_name: string;
   owner_photo_id: string | null;
   owner_is_organizer: boolean;
+  review_status: "approved" | "pending" | "rejected";
+  review_reason: string | null;
+  review_note: string | null;
 };
 
-export function publicListing(row: ListingRow) {
+export function publicListing(row: ListingRow, viewer?: SessionUser | null) {
+  const mine = Boolean(viewer && viewer.id === row.user_id);
+  const organizer = Boolean(viewer?.is_organizer);
   return {
     id: row.id,
     userId: row.user_id,
@@ -39,7 +45,21 @@ export function publicListing(row: ListingRow) {
     ownerName: row.display_name,
     ownerPhotoId: row.owner_photo_id,
     ownerIsOrganizer: row.owner_is_organizer,
+    reviewStatus: row.review_status ?? "approved",
+    reviewNote: mine || organizer ? row.review_note : null,
+    reviewReason: organizer ? row.review_reason : null,
   };
+}
+
+export function listingIsPublic(row: Pick<ListingRow, "status" | "review_status">): boolean {
+  return row.status !== "deleted" && (row.review_status ?? "approved") === "approved";
+}
+
+export function canViewListing(row: ListingRow, viewer: SessionUser | null): boolean {
+  if (row.status === "deleted") return false;
+  if (listingIsPublic(row)) return true;
+  if (!viewer) return false;
+  return viewer.id === row.user_id || viewer.is_organizer;
 }
 
 export async function getListing(id: string): Promise<ListingRow | null> {

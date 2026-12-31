@@ -29,7 +29,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     `select l.*, u.display_name, u.photo_id as owner_photo_id, u.is_organizer as owner_is_organizer
      from listings l
      join users u on u.id = l.user_id
-     where l.user_id = $1 and l.status = 'active'
+     where l.user_id = $1 and l.status = 'active' and l.review_status = 'approved'
      order by l.created_at desc`,
     [id],
   );
@@ -57,6 +57,6 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       canVouch: user.id !== id && Boolean(talked[0]) && !person.is_sample,
       isMe: user.id === id,
     },
-    listings: listings.map(publicListing),
+    listings: listings.map((row) => publicListing(row, user)),
   });
 }

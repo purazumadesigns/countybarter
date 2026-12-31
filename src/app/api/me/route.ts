@@ -13,6 +13,11 @@ export async function GET(request: Request) {
   const vouches = await sql<{ count: string }>("select count(*)::text as count from vouches where to_user = $1", [
     user.id,
   ]);
+  const pending = user.is_organizer
+    ? await sql<{ count: string }>(
+        "select count(*)::text as count from listings where status <> 'deleted' and review_status = 'pending'",
+      )
+    : [{ count: "0" }];
   return json({
     signedIn: true,
     id: user.id,
@@ -24,6 +29,7 @@ export async function GET(request: Request) {
     countyLabel: countyLabel(user.county_fips),
     vouchCount: Number(vouches[0]?.count ?? 0),
     isOrganizer: user.is_organizer,
+    pendingCount: Number(pending[0]?.count ?? 0),
   });
 }
 

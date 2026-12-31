@@ -13,7 +13,7 @@ export default function PostPage() {
   return (
     <main className="page">
       <h1>Post a listing</h1>
-      <p className="muted">Say what you have or what you want. Keep it short and clear.</p>
+      <p className="muted">Say what you have or what you want. Keep it short and clear. Ads and business promotion are not posted.</p>
       <ListingForm
         initial={{
           kind: "have",

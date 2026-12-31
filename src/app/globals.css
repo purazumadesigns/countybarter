@@ -150,6 +150,21 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 .badge-have { background: var(--green-soft); color: var(--green-dark); }
 .badge-want { background: var(--want-soft); color: var(--want); }
 .badge-sample { background: #f3e3b8; color: #6a4b12; }
+.badge-pending { background: #f3e3b8; color: #6a4b12; }
+.badge-rejected { background: #f8e4e4; color: var(--danger); }
+.review-count {
+  display: inline-flex;
+  min-width: 24px;
+  height: 24px;
+  margin-left: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--clay);
+  color: white;
+  font-size: 0.85rem;
+  align-items: center;
+  justify-content: center;
+}
 .badge-organizer {
   background: var(--green);
   color: white;

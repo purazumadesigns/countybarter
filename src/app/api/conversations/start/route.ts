@@ -1,7 +1,7 @@
 import { requireUserFromRequest } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { assertSameOrigin, cleanText, error, json } from "@/lib/http";
-import { getListing } from "@/lib/listings";
+import { getListing, listingIsPublic } from "@/lib/listings";
 
 export const runtime = "nodejs";
 
@@ -19,7 +19,9 @@ export async function POST(request: Request) {
   }
   const listingId = cleanText(body.listingId, 40);
   const listing = await getListing(listingId);
-  if (!listing || listing.status !== "active") return error("That listing is not available.", 404);
+  if (!listing || listing.status !== "active" || !listingIsPublic(listing)) {
+    return error("That listing is not available.", 404);
+  }
   if (listing.user_id === user.id) return error("This is your own listing.");
   if (listing.is_sample) return error("This is a sample listing. Message a real neighbor after someone posts.");
 

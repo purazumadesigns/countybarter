@@ -3,7 +3,8 @@ import { isCategory } from "@/lib/categories";
 import { sql } from "@/lib/db";
 import { isCountyFips } from "@/lib/geo";
 import { assertSameOrigin, cleanMultiline, cleanText, error, json } from "@/lib/http";
-import { getListing, publicListing } from "@/lib/listings";
+import { canViewListing, getListing, listingIsPublic, publicListing } from "@/lib/listings";
+import { screenListing } from "@/lib/screening";
 import { ensureSeeded } from "@/lib/seed";
 
 export const runtime = "nodejs";
@@ -13,8 +14,8 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   const user = await userFromToken(tokenFromRequest(request));
   const { id } = await context.params;
   const listing = await getListing(id);
-  if (!listing) return error("That listing is gone.", 404);
-  return json({ listing: publicListing(listing), mine: Boolean(user && listing.user_id === user.id) });
+  if (!listing || !canViewListing(listing, user)) return error("That listing is gone.", 404);
+  return json({ listing: publicListing(listing, user), mine: Boolean(user && listing.user_id === user.id) });
 }
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -35,6 +36,9 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   }
 
   if (body.status === "traded" || body.status === "active") {
+    if (!listingIsPublic(listing) && body.status === "traded") {
+      return error("This listing is still waiting for review.");
+    }
     await sql("update listings set status = $1, updated_at = now() where id = $2", [body.status, id]);
     return json({ ok: true });
   }
@@ -58,14 +62,32 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     if (!owned[0]) return error("That photo could not be used.");
   }
 
+  const screened = await screenListing({
+    userId: user.id,
+    listingId: id,
+    title,
+    description,
+    wantsInReturn: wants,
+  });
+  const reviewStatus = screened.hold ? "pending" : "approved";
+
   await sql(
     `update listings
      set kind = $1, title = $2, description = $3, category = $4, wants_in_return = $5,
-         county_fips = $6, photo_id = $7, updated_at = now()
-     where id = $8`,
-    [kind, title, description, category, wants, countyFips, photoId, id],
+         county_fips = $6, photo_id = $7, review_status = $8, review_reason = $9,
+         review_note = case when $8 = 'approved' then null else review_note end,
+         reviewed_at = case when $8 = 'approved' then now() else null end,
+         updated_at = now()
+     where id = $10`,
+    [kind, title, description, category, wants, countyFips, photoId, reviewStatus, screened.reason || null, id],
   );
-  return json({ ok: true });
+  return json({
+    ok: true,
+    pending: screened.hold,
+    message: screened.hold
+      ? "Thanks. Your post is waiting for the local organizer to take a quick look."
+      : "",
+  });
 }
 
 export async function DELETE(request: Request, context: { params: Promise<{ id: string }> }) {

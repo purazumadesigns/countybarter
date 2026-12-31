@@ -76,7 +76,17 @@ To add optional reset email later:
 4. Set `EMAIL_FROM` to an address on that verified domain.
 5. Republish if the host needs a new publish to pick up the settings, then try Forgot password with the organizer's own email.
 
-## 5. Moderation tips
+## 5. Screen new posts
+
+Every new listing, and every edit, is checked before it is public. Posts that look like ordinary neighbor sharing or bartering go up normally. Posts that look like spam, ads, or scams are held as pending review and are not shown on the board. The poster sees a friendly note that the local organizer will take a quick look.
+
+The built-in rules need no key and cost nothing. They look for web links, phone numbers, or emails from members who have not completed a trade yet; sales language such as “call now” or “free quote”; excessive capitals, emoji, or repeated characters; duplicate posts; and a burst of posts from one account. Brand-new accounts can post a couple of listings a day.
+
+An optional AI check can also read the title and description. Set `AI_SCREENING_API_KEY` only if you want that extra check. You can also set `AI_SCREENING_BASE_URL` and `AI_SCREENING_MODEL`. The defaults use an OpenAI-compatible chat endpoint at `https://api.x.ai/v1` and a current small Grok model. If the key is missing, or the check fails or times out, the site uses the built-in rules only and still accepts posts.
+
+On the organizer Me page, open the review queue to approve or reject held posts. A reject can include a short note for the poster. Approving a post can also mark that member trusted, so later posts skip the link and phone checks. The optional AI check still runs if it is enabled.
+
+## 6. Moderation tips
 
 - Read reports. The app saves them; it does not decide them for you.
 - Remove listings that are illegal, unsafe, or not a real offer.
@@ -86,7 +96,7 @@ To add optional reset email later:
 - Sample listings can be removed from the Me page when real posts are up.
 - Keep the Organizer badge on the organizer account only. Do not share that sign-in.
 
-## 6. Get listed in the directory
+## 7. Get listed in the directory
 
 When your site is live, ask to be added to the County Barter sites directory. Open an issue or a pull request on [github.com/purazumadesigns/countybarter](https://github.com/purazumadesigns/countybarter). Include the state, county, and public site URL. Do not put a personal email in the directory.
 
@@ -102,6 +112,7 @@ Linking counties together (federation) is a planned future step. Do not promise 
 4. Deploy on Grok Build with the database enabled.
 5. Set the same config as environment values on the published app.
 6. Leave Resend unset unless the site grows large. The default is **Help a neighbor sign in**.
-7. Check the live pages, then confirm the existing organizer account still shows the Organizer badge.
-8. When the site is live, get listed in the directory by opening an issue or pull request on the GitHub repo.
-9. Leave federation as future work.
+7. Leave `AI_SCREENING_API_KEY` unset unless the organizer wants the optional AI check. Built-in screening works without it.
+8. Check the live pages, then confirm the existing organizer account still shows the Organizer badge.
+9. When the site is live, get listed in the directory by opening an issue or pull request on the GitHub repo.
+10. Leave federation as future work.

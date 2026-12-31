@@ -21,6 +21,8 @@ type Listing = {
   countyFips: string;
   countyLabel: string;
   status: string;
+  reviewStatus?: string;
+  reviewNote?: string | null;
   isSample: boolean;
   createdAt: string;
   ownerName: string;
@@ -113,12 +115,23 @@ export default function ListingPage() {
           {listing.kind === "have" ? "HAVE" : "WANT"}
         </span>
         {listing.isSample ? <span className="badge badge-sample">Sample</span> : null}
+        {listing.reviewStatus === "pending" ? <span className="badge badge-pending">Waiting for review</span> : null}
+        {listing.reviewStatus === "rejected" ? <span className="badge badge-rejected">Not posted</span> : null}
       </div>
       <h1>{listing.title}</h1>
       <p className="muted">
         {listing.categoryLabel} · {listing.countyLabel} · {formatDate(listing.createdAt)}
       </p>
       {listing.isSample ? <div className="banner">This is a sample listing, not a real offer.</div> : null}
+      {listing.reviewStatus === "pending" ? (
+        <div className="banner">Thanks. Your post is waiting for the local organizer to take a quick look.</div>
+      ) : null}
+      {listing.reviewStatus === "rejected" ? (
+        <div className="banner">
+          The local organizer did not post this listing.
+          {listing.reviewNote ? ` ${listing.reviewNote}` : ""}
+        </div>
+      ) : null}
       <div className="card">
         <p>{listing.description}</p>
         <p>
@@ -143,7 +156,7 @@ export default function ListingPage() {
             <Link className="btn btn-secondary" href={`/listings/${listing.id}/edit`}>
               Edit listing
             </Link>
-            {listing.status === "active" ? (
+            {listing.status === "active" && listing.reviewStatus !== "pending" && listing.reviewStatus !== "rejected" ? (
               <button className="btn btn-primary" type="button" onClick={markTraded}>
                 Mark as traded
               </button>

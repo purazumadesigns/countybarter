@@ -14,6 +14,7 @@ export type Me = {
   countyLabel: string;
   vouchCount: number;
   isOrganizer: boolean;
+  pendingCount?: number;
 };
 
 const MeContext = createContext<{ me: Me | null; refresh: () => Promise<void> }>({

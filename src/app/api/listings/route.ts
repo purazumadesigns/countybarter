@@ -4,6 +4,7 @@ import { sql } from "@/lib/db";
 import { isCountyFips, nearbyCountyFips } from "@/lib/geo";
 import { assertSameOrigin, cleanMultiline, cleanText, error, json, likePattern } from "@/lib/http";
 import { publicListing, type ListingRow } from "@/lib/listings";
+import { newAccountDailyLimitReached, screenListing } from "@/lib/screening";
 import { ensureSiteConfig, loadSiteConfig } from "@/lib/siteConfig";
 import { ensureSeeded } from "@/lib/seed";
 
@@ -33,7 +34,9 @@ export async function GET(request: Request) {
   if (mine && user) {
     params.push(user.id);
     where.push(`l.user_id = $${params.length}`);
+    where.push("l.review_status in ('approved', 'pending', 'rejected')");
   } else {
+    where.push("l.review_status = 'approved'");
     const counties = nearby ? nearbyCountyFips(county) : [county];
     params.push(counties);
     where.push(`l.county_fips = any($${params.length}::text[])`);
@@ -60,7 +63,7 @@ export async function GET(request: Request) {
      limit 100`,
     params,
   );
-  return json({ listings: rows.map(publicListing) });
+  return json({ listings: rows.map((row) => publicListing(row, user)) });
 }
 
 export async function POST(request: Request) {
@@ -99,12 +102,30 @@ export async function POST(request: Request) {
     [user.id],
   );
   if (Number(count[0]?.count ?? 0) >= 40) return error("You already have many open listings. Please mark some as traded first.");
+  if (await newAccountDailyLimitReached(user.id)) {
+    return error("New accounts can post a couple of listings a day. Please try again tomorrow.");
+  }
+
+  const screened = await screenListing({
+    userId: user.id,
+    title,
+    description,
+    wantsInReturn: wants,
+  });
+  const reviewStatus = screened.hold ? "pending" : "approved";
 
   const rows = await sql<{ id: string }>(
-    `insert into listings (user_id, kind, title, description, category, photo_id, wants_in_return, county_fips)
-     values ($1, $2, $3, $4, $5, $6, $7, $8)
+    `insert into listings (
+       user_id, kind, title, description, category, photo_id, wants_in_return, county_fips, review_status, review_reason
+     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
      returning id`,
-    [user.id, kind, title, description, category, photoId, wants, countyFips],
+    [user.id, kind, title, description, category, photoId, wants, countyFips, reviewStatus, screened.reason || null],
   );
-  return json({ id: rows[0].id });
+  return json({
+    id: rows[0].id,
+    pending: screened.hold,
+    message: screened.hold
+      ? "Thanks. Your post is waiting for the local organizer to take a quick look."
+      : "",
+  });
 }

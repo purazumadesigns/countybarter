@@ -33,6 +33,10 @@ export default function AboutPage() {
         for sharing: giving away extra garden produce, lending a ladder, passing along a good tip, or offering a hand to a
         neighbor who needs it. No money needed, ever.
       </p>
+      <p>
+        This board is for neighbors sharing and bartering. Ads and business promotion do not belong here. New posts may be
+        briefly reviewed by the local organizer.
+      </p>
       <ContactText text={site.aboutContact} phone={site.organizerPhone} />
       <p>Our promises to you:</p>
       <ul className="about-promises">

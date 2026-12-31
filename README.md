@@ -27,6 +27,8 @@ The recommended way to help a neighbor who forgot a password is **Help a neighbo
 
 Sample listings are marked **Sample**. They are examples, not real offers. A signed-in person can remove them from the Me page.
 
+New posts are screened for spam, ads, and scams. Suspicious posts wait for the local organizer and are not shown on the board.
+
 ## Run a copy
 
 See [START_YOUR_COUNTY.md](START_YOUR_COUNTY.md) for a plain-language guide to launching a copy for another county.

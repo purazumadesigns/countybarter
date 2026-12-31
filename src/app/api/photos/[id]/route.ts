@@ -13,7 +13,16 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
      where p.id = $1
        and (
          p.owner_id = $2
-         or exists (select 1 from listings l where l.photo_id = p.id and l.status <> 'deleted')
+         or exists (
+           select 1 from listings l
+           where l.photo_id = p.id
+             and l.status <> 'deleted'
+             and (
+               l.review_status = 'approved'
+               or l.user_id = $2
+               or exists (select 1 from users organizer where organizer.id = $2 and organizer.is_organizer = true)
+             )
+         )
          or exists (select 1 from users u where u.photo_id = p.id)
        )`,
     [id, user?.id ?? null],
