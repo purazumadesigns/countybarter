@@ -39,6 +39,7 @@ const OPEN = new Set([
   "/guidelines",
   "/about",
   "/sites",
+  "/governance",
 ]);
 
 function isOpenPath(pathname: string): boolean {

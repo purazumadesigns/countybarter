@@ -521,6 +521,15 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   font-weight: 700;
   text-decoration: none;
 }
+.site-version {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.site-version a {
+  color: var(--muted);
+  font-weight: 400;
+}
 .sites-list {
   margin: 0;
   padding-left: 1.2em;

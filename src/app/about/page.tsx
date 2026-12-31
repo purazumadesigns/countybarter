@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMe } from "@/components/AuthGate";
 import { useSiteConfig } from "@/components/SiteConfigProvider";
 import { phoneHref } from "@/lib/siteDefaults";
+import { OFFICIAL_GOVERNANCE_URL } from "@/lib/version";
 
 function ContactText({ text, phone }: { text: string; phone: string }) {
   const href = phoneHref(phone);
@@ -51,6 +52,11 @@ export default function AboutPage() {
       </p>
       <p>
         <Link href="/sites">County Barter sites</Link>
+      </p>
+      <p>
+        <Link href="/governance">Governance</Link>
+        {" · "}
+        <a href={OFFICIAL_GOVERNANCE_URL}>GOVERNANCE.md</a>
       </p>
     </main>
   );

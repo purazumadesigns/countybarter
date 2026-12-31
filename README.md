@@ -10,7 +10,9 @@ Each county copy is run by a local organizer. People can browse as guests, join 
 
 Each county's County Barter site is independent and run by its own local organizer, who moderates it and cares for their own community. No single person or company controls the network, including the founder. Sites are linked only through the County Barter sites directory. They do not share data. That keeps County Barter local, decentralized, organic, and free.
 
-To get a county listed, open an issue or a pull request on [github.com/purazumadesigns/countybarter](https://github.com/purazumadesigns/countybarter).
+The official County Barter code lives at [github.com/purazumadesigns/countybarter](https://github.com/purazumadesigns/countybarter). See [GOVERNANCE.md](GOVERNANCE.md) for how the official code is kept, and [CHANGELOG.md](CHANGELOG.md) for each release.
+
+A county is listed in the sites directory when it runs the official code, any official version as long as it is reasonably current, and is run by a local organizer. Heavily modified copies are welcome to exist, but they are not listed as part of the County Barter network. To get a county listed, open an issue or a pull request on the official repo.
 
 The recommended way to help a neighbor who forgot a password is **Help a neighbor sign in**. The organizer makes a one-time reset link and stays personally in touch with members. Email reset through Resend is optional, for sites that grow large.
 

@@ -10,7 +10,7 @@ Each county's County Barter site is independent and run by its own local organiz
 
 ## 1. Fork the project
 
-1. Start from the public `countybarter` repository when it is published.
+1. Start from the official code at [github.com/purazumadesigns/countybarter](https://github.com/purazumadesigns/countybarter).
 2. Fork or copy it into the organizer's own account.
 3. Keep the AGPL-3.0 license. If you change the code and run it as a public site, people who use that site must be able to get the source.
 
@@ -102,6 +102,8 @@ Neighbors can optionally share a phone number that only the local organizer sees
 ## 7. Get listed in the directory
 
 When your site is live, ask to be added to the County Barter sites directory. Open an issue or a pull request on [github.com/purazumadesigns/countybarter](https://github.com/purazumadesigns/countybarter). Include the state, county, and public site URL. Do not put a personal email in the directory.
+
+Sites are listed when they run the official County Barter code, any official version as long as it is reasonably current, and are run by a local organizer. Heavily modified copies are welcome to exist, but they are not listed as part of the County Barter network. See [GOVERNANCE.md](GOVERNANCE.md).
 
 The directory only links to independent county sites. It does not share listings, accounts, or messages between counties.
 
