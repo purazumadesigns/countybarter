@@ -35,6 +35,7 @@ const OPEN = new Set([
   "/reset-password",
   "/guidelines",
   "/about",
+  "/sites",
 ]);
 
 function isOpenPath(pathname: string): boolean {

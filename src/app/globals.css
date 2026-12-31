@@ -435,3 +435,20 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   font-weight: 700;
   text-decoration: none;
 }
+.site-footer {
+  padding: 4px 16px 24px;
+  text-align: center;
+}
+.site-footer.with-nav {
+  padding-bottom: calc(var(--nav) + 20px + env(safe-area-inset-bottom));
+}
+.site-footer a {
+  font-weight: 700;
+  text-decoration: none;
+}
+.sites-list {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.sites-list li { margin: 0 0 8px; }
+.sites-list a { font-weight: 700; }

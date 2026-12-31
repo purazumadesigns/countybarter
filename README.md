@@ -6,6 +6,14 @@ The spirit is simple: a community is richer when people share what they have. Eg
 
 Each county copy is run by a local organizer. People can browse as guests, join with a name and email, and keep the board useful for their own county.
 
+## Independent by design
+
+Each county's County Barter site is independent and run by its own local organizer, who moderates it and cares for their own community. No single person or company controls the network, including the founder. Sites are linked only through the County Barter sites directory. They do not share data. That keeps County Barter local, decentralized, organic, and free.
+
+To get a county listed, open an issue or a pull request on [github.com/purazumadesigns/countybarter](https://github.com/purazumadesigns/countybarter).
+
+The recommended way to help a neighbor who forgot a password is **Help a neighbor sign in**. The organizer makes a one-time reset link and stays personally in touch with members. Email reset through Resend is optional, for sites that grow large.
+
 ## What people can do
 
 - Join with a name, email, password, state, and county
@@ -15,7 +23,7 @@ Each county copy is run by a local organizer. People can browse as guests, join 
 - Message the person who posted a listing
 - Keep a simple profile and give a thumbs-up after messaging
 - Report a listing or neighbor
-- Reset a forgotten password, or ask the organizer for a one-time reset link
+- Ask the organizer for a one-time reset link if a password is forgotten
 
 Sample listings are marked **Sample**. They are examples, not real offers. A signed-in person can remove them from the Me page.
 

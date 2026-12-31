@@ -5,6 +5,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { InstallProvider } from "@/components/InstallApp";
 import { RegisterSW } from "@/components/RegisterSW";
 import { SiteConfigProvider } from "@/components/SiteConfigProvider";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ensureSiteConfig, publicSiteConfig } from "@/lib/siteConfig";
 import "./globals.css";
 
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <InstallProvider>
               <AuthGate>
                 {children}
+                <SiteFooter />
                 <BottomNav />
               </AuthGate>
             </InstallProvider>

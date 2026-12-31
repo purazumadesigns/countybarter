@@ -1,0 +1,10 @@
+{
+  "sites": [
+    {
+      "state": "WA",
+      "stateName": "Washington",
+      "county": "Lewis County",
+      "url": "https://countybarter.com"
+    }
+  ]
+}

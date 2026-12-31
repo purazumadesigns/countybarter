@@ -4,6 +4,10 @@ This guide is for a local organizer and for a Grok Bot helping that organizer. C
 
 Each county runs its own copy. Linking counties together (federation) is a planned future step. Until then, your copy stands on its own.
 
+## Independent by design
+
+Each county's County Barter site is independent and run by its own local organizer, who moderates it and cares for their own community. No single person or company controls the network, including the founder. Sites are linked only through the County Barter sites directory. They do not share data. That keeps County Barter local, decentralized, organic, and free.
+
 ## 1. Fork the project
 
 1. Start from the public `countybarter` repository when it is published.
@@ -56,19 +60,21 @@ The home county FIPS code must be a real Census code. The example file uses `000
 4. Open the published site and check the landing page, About page, and guest browse. They should show your county, not the example placeholders.
 5. Confirm the existing organizer account still shows the Organizer badge. A new signup should not receive it.
 
-## 4. Optional: password-reset email
+## 4. Help a neighbor sign in
 
-Password reset works without email if the organizer uses **Help a neighbor sign in** to make a one-time link.
+The recommended default for a county site is organizer-assisted password reset. When a neighbor forgets a password, they ask the organizer. The organizer opens **Help a neighbor sign in**, finds that neighbor, and makes a one-time reset link. The link works once and expires in 1 hour. The organizer never sees or sets the neighbor's password.
 
-To let people request a reset email themselves:
+This keeps each organizer personally in touch with their members and in control of who gets back into an account.
+
+Email reset through Resend is optional, for sites that grow large enough that the organizer cannot answer every reset request. Until that is set up, Forgot password tells people to ask the organizer.
+
+To add optional reset email later:
 
 1. Create a Resend account and add your sending domain.
 2. Add the DNS records Resend shows, and wait until the domain is verified.
 3. Add `RESEND_API_KEY` in the app's secrets. The key starts with `re_`.
 4. Set `EMAIL_FROM` to an address on that verified domain.
 5. Republish if the host needs a new publish to pick up the settings, then try Forgot password with the organizer's own email.
-
-Until the key is set, Forgot password tells people to ask the organizer.
 
 ## 5. Moderation tips
 
@@ -80,14 +86,11 @@ Until the key is set, Forgot password tells people to ask the organizer.
 - Sample listings can be removed from the Me page when real posts are up.
 - Keep the Organizer badge on the organizer account only. Do not share that sign-in.
 
-## 6. List your county later
+## 6. Get listed in the directory
 
-A shared directory of county copies is planned, but it is not built yet. When it exists, a listing will likely need:
+When your site is live, ask to be added to the County Barter sites directory. Open an issue or a pull request on [github.com/purazumadesigns/countybarter](https://github.com/purazumadesigns/countybarter). Include the state, county, and public site URL. Do not put a personal email in the directory.
 
-- County and state
-- Public site URL
-- Organizer contact that you are willing to publish
-- Whether the board is open to new members
+The directory only links to independent county sites. It does not share listings, accounts, or messages between counties.
 
 Linking counties together (federation) is a planned future step. Do not promise neighbors that they can already browse another county's separate copy from your site. Inside one copy, people can already browse nearby counties on that same board.
 
@@ -98,6 +101,7 @@ Linking counties together (federation) is a planned future step. Do not promise 
 3. Keep secrets, `.env` files, `config/county.json`, `.pglite/`, and any member data out of git.
 4. Deploy on Grok Build with the database enabled.
 5. Set the same config as environment values on the published app.
-6. Add `RESEND_API_KEY` only if the organizer wants reset emails.
+6. Leave Resend unset unless the site grows large. The default is **Help a neighbor sign in**.
 7. Check the live pages, then confirm the existing organizer account still shows the Organizer badge.
-8. Leave federation and the shared directory as future work.
+8. When the site is live, get listed in the directory by opening an issue or pull request on the GitHub repo.
+9. Leave federation as future work.
