@@ -21,12 +21,14 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     county_fips: string;
     is_sample: boolean;
     is_organizer: boolean;
-  }>("select id, display_name, bio, photo_id, county_fips, is_sample, is_organizer from users where id = $1", [id]);
+    verified_at: string | null;
+  }>("select id, display_name, bio, photo_id, county_fips, is_sample, is_organizer, verified_at from users where id = $1", [id]);
   const person = people[0];
   if (!person) return error("Neighbor not found.", 404);
 
   const listings = await sql<ListingRow>(
-    `select l.*, u.display_name, u.photo_id as owner_photo_id, u.is_organizer as owner_is_organizer
+    `select l.*, u.display_name, u.photo_id as owner_photo_id, u.is_organizer as owner_is_organizer,
+            (u.verified_at is not null) as owner_is_verified
      from listings l
      join users u on u.id = l.user_id
      where l.user_id = $1 and l.status = 'active' and l.review_status = 'approved'
@@ -52,6 +54,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       countyLabel: countyLabel(person.county_fips),
       isSample: person.is_sample,
       isOrganizer: person.is_organizer,
+      isVerified: Boolean(person.verified_at),
       vouchCount: Number(vouches[0]?.count ?? 0),
       vouchedByMe: Boolean(mine[0]),
       canVouch: user.id !== id && Boolean(talked[0]) && !person.is_sample,

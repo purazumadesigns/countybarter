@@ -172,6 +172,13 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   margin-left: 6px;
   vertical-align: middle;
 }
+.badge-verified {
+  background: #e7eef6;
+  color: #2c4a6e;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
 .organizer-check { width: 16px; height: 16px; flex: 0 0 auto; }
 .name-with-badge {
   display: inline-flex;
@@ -198,11 +205,64 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 .listing-card h2 { font-size: 1.3rem; margin-bottom: 6px; }
 .thumb {
   width: 100%;
-  height: 160px;
-  object-fit: cover;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
   border-radius: 14px;
   background: var(--bg-deep);
   margin-bottom: 10px;
+}
+.photo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-height: 220px;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--bg-deep);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.photo-frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+.photo-frame-detail {
+  max-height: min(70vh, 560px);
+  margin-bottom: 14px;
+}
+.photo-frame-detail img {
+  max-height: min(70vh, 560px);
+}
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(28, 24, 18, 0.92);
+}
+.photo-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 96px);
+  object-fit: contain;
+}
+.photo-lightbox-close {
+  width: min(280px, 100%);
 }
 .avatar {
   width: 56px; height: 56px; border-radius: 50%;

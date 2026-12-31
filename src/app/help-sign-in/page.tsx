@@ -10,6 +10,8 @@ type Member = {
   email: string | null;
   displayName: string;
   countyLabel: string;
+  phone: string | null;
+  verified: boolean;
 };
 
 type LogItem = {
@@ -114,7 +116,34 @@ export default function HelpSignInPage() {
           <strong>{member.displayName}</strong>
           <div className="small muted">
             {member.email} · {member.countyLabel}
+            {member.verified ? " · Verified neighbor" : ""}
           </div>
+          {member.phone ? (
+            <p>
+              <a href={`tel:${member.phone.replace(/[^\d+]/g, "")}`}>{member.phone}</a>
+            </p>
+          ) : (
+            <p className="muted">No phone on file.</p>
+          )}
+          <button
+            className="btn btn-secondary"
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              try {
+                await api("/api/organizer/verify", {
+                  method: "POST",
+                  body: JSON.stringify({ userId: member.id, verified: !member.verified }),
+                });
+                const data = await api<{ members: Member[] }>(`/api/organizer/members?q=${encodeURIComponent(q.trim())}`);
+                setMembers(data.members);
+              } catch (err) {
+                setError(err instanceof Error ? err.message : "Could not update that neighbor.");
+              }
+            }}
+          >
+            {member.verified ? "Undo called and verified" : "Called and verified"}
+          </button>
           <button className="btn btn-secondary" type="button" disabled={busy} onClick={() => makeLink(member)}>
             Make a reset link
           </button>

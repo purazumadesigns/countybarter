@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { CATEGORIES } from "@/lib/categories";
 import { uploadPhoto } from "@/lib/client";
 import { CountyPicker } from "@/components/CountyPicker";
+import { ListingPhoto } from "@/components/ListingPhoto";
 
 export type ListingDraft = {
   kind: "have" | "want";
@@ -108,8 +109,7 @@ export function ListingForm({
           onChange={(e) => handlePhoto(e.target.files?.[0])}
         />
       </label>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {draft.photoId ? <img className="thumb" src={`/api/photos/${draft.photoId}`} alt="Listing photo" /> : null}
+      {draft.photoId ? <ListingPhoto photoId={draft.photoId} alt="Listing photo" variant="detail" /> : null}
       <label className="switch">
         <input type="checkbox" checked={openOffers} onChange={(e) => setOpenOffers(e.target.checked)} />
         Open to offers

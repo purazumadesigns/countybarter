@@ -55,7 +55,8 @@ export async function GET(request: Request) {
   }
 
   const rows = await sql<ListingRow>(
-    `select l.*, u.display_name, u.photo_id as owner_photo_id, u.is_organizer as owner_is_organizer
+    `select l.*, u.display_name, u.photo_id as owner_photo_id, u.is_organizer as owner_is_organizer,
+            (u.verified_at is not null) as owner_is_verified
      from listings l
      join users u on u.id = l.user_id
      where ${where.join(" and ")}

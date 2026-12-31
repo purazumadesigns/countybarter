@@ -14,6 +14,8 @@ export type Me = {
   countyLabel: string;
   vouchCount: number;
   isOrganizer: boolean;
+  isVerified?: boolean;
+  contactPhone?: string;
   pendingCount?: number;
 };
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { Avatar } from "@/components/Avatar";
+import { ListingPhoto } from "@/components/ListingPhoto";
 import { NameWithBadge } from "@/components/OrganizerBadge";
 import { SafeMeetingNote } from "@/components/SafeMeetingNote";
 import { useMe } from "@/components/AuthGate";
@@ -28,6 +29,7 @@ type Listing = {
   ownerName: string;
   ownerPhotoId: string | null;
   ownerIsOrganizer: boolean;
+  ownerIsVerified?: boolean;
 };
 
 export default function ListingPage() {
@@ -108,8 +110,7 @@ export default function ListingPage() {
       <Link className="back" href={me ? "/" : "/browse"}>
         ← Back
       </Link>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {listing.photoId ? <img className="thumb" src={`/api/photos/${listing.photoId}`} alt="" /> : null}
+      {listing.photoId ? <ListingPhoto photoId={listing.photoId} alt={listing.title} variant="detail" /> : null}
       <div className="row" style={{ marginBottom: 8 }}>
         <span className={`badge ${listing.kind === "have" ? "badge-have" : "badge-want"}`}>
           {listing.kind === "have" ? "HAVE" : "WANT"}
@@ -143,7 +144,7 @@ export default function ListingPage() {
         <Avatar name={listing.ownerName} photoId={listing.ownerPhotoId} />
         <div>
           <strong>
-            <NameWithBadge name={listing.ownerName} organizer={listing.ownerIsOrganizer} />
+            <NameWithBadge name={listing.ownerName} organizer={listing.ownerIsOrganizer} verified={listing.ownerIsVerified} />
           </strong>
           <div className="small muted">{me ? "See profile" : "Sign in to see this profile"}</div>
         </div>

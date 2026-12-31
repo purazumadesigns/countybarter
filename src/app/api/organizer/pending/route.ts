@@ -12,8 +12,9 @@ export async function GET(request: Request) {
   if (user instanceof Response) return user;
   if (!user.is_organizer) return error("Only the organizer can do that.", 403);
 
-  const rows = await sql<ListingRow>(
-    `select l.*, u.display_name, u.photo_id as owner_photo_id, u.is_organizer as owner_is_organizer
+  const rows = await sql<ListingRow & { owner_phone: string | null }>(
+    `select l.*, u.display_name, u.photo_id as owner_photo_id, u.is_organizer as owner_is_organizer,
+            (u.verified_at is not null) as owner_is_verified, u.contact_phone as owner_phone
      from listings l
      join users u on u.id = l.user_id
      where l.status <> 'deleted' and l.review_status = 'pending'
@@ -21,7 +22,10 @@ export async function GET(request: Request) {
      limit 50`,
   );
   return json({
-    listings: rows.map((row) => publicListing(row, user)),
+    listings: rows.map((row) => ({
+      ...publicListing(row, user),
+      ownerPhone: row.owner_phone,
+    })),
     count: rows.length,
   });
 }

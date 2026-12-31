@@ -86,6 +86,8 @@ An optional AI check can also read the title and description. Set `AI_SCREENING_
 
 On the organizer Me page, open the review queue to approve or reject held posts. A reject can include a short note for the poster. Approving a post can also mark that member trusted, so later posts skip the link and phone checks. The optional AI check still runs if it is enabled.
 
+Neighbors can optionally share a phone number that only the local organizer sees, for a welcome call. After that call, the organizer can mark the member **Called and verified**. Verified neighbors show a small checkmark on their listings and profile, and they are trusted for screening the same way an approved post trusts them. The organizer tools also list members who are not verified yet.
+
 ## 6. Moderation tips
 
 - Read reports. The app saves them; it does not decide them for you.
@@ -95,6 +97,7 @@ On the organizer Me page, open the review queue to approve or reject held posts.
 - The organizer can look up a member and make a one-time reset link. The organizer never sees or sets anyone's password.
 - Sample listings can be removed from the Me page when real posts are up.
 - Keep the Organizer badge on the organizer account only. Do not share that sign-in.
+- A member phone number is only for the organizer. Do not show it on listings, profiles, or messages.
 
 ## 7. Get listed in the directory
 

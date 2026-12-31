@@ -12,6 +12,7 @@ export default function JoinPage() {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [phone, setPhone] = useState("");
   const [county, setCounty] = useState<{ fips: string; name: string; state: string } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -32,7 +33,7 @@ export default function JoinPage() {
     try {
       await api("/api/auth/signup", {
         method: "POST",
-        body: JSON.stringify({ displayName, email, password, countyFips: county.fips }),
+        body: JSON.stringify({ displayName, email, password, phone, countyFips: county.fips }),
       });
       window.location.href = "/";
     } catch (err) {
@@ -71,7 +72,11 @@ export default function JoinPage() {
                 autoComplete="new-password"
               />
             </label>
-            <p className="small muted">Use at least 8 characters. You will use this email and password to sign in.</p>
+            <label className="field">
+              Phone (only your local organizer sees this, for a quick welcome call)
+              <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
+            </label>
+            <p className="small muted">Use at least 8 characters. You will use this email and password to sign in. The phone number is optional.</p>
             <button className="btn btn-primary" type="submit">
               Next: pick your county
             </button>

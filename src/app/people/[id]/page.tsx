@@ -15,6 +15,7 @@ type Profile = {
   countyLabel: string;
   isSample: boolean;
   isOrganizer: boolean;
+  isVerified?: boolean;
   vouchCount: number;
   vouchedByMe: boolean;
   canVouch: boolean;
@@ -89,7 +90,7 @@ export default function PersonPage() {
         <Avatar name={profile.displayName} photoId={profile.photoId} large />
         <div>
           <h1>
-            <NameWithBadge name={profile.displayName} organizer={profile.isOrganizer} />
+            <NameWithBadge name={profile.displayName} organizer={profile.isOrganizer} verified={profile.isVerified} />
           </h1>
           {profile.isSample ? <span className="badge badge-sample">Sample neighbor</span> : null}
           <div className="muted">{profile.countyLabel}</div>

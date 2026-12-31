@@ -13,10 +13,22 @@ type Listing = { id: string; title: string; kind: string; isSample: boolean; rev
 
 type PendingListing = {
   id: string;
+  userId: string;
   title: string;
   description: string;
   ownerName: string;
+  ownerPhone?: string | null;
+  ownerIsVerified?: boolean;
   reviewReason?: string | null;
+};
+
+type Member = {
+  id: string;
+  displayName: string;
+  email: string | null;
+  countyLabel: string;
+  phone: string | null;
+  verified: boolean;
 };
 
 export default function MePage() {
@@ -27,6 +39,10 @@ export default function MePage() {
   const [trustPoster, setTrustPoster] = useState<Record<string, boolean>>({});
   const [bio, setBio] = useState("");
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [memberQuery, setMemberQuery] = useState("");
+  const [members, setMembers] = useState<Member[]>([]);
+  const [unverified, setUnverified] = useState<Member[]>([]);
   const [picking, setPicking] = useState(false);
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
@@ -35,6 +51,7 @@ export default function MePage() {
     if (!me) return;
     setBio(me.bio);
     setName(me.displayName);
+    setPhone(me.contactPhone ?? "");
     api<{ listings: Listing[] }>("/api/listings?mine=1")
       .then((data) => setListings(data.listings))
       .catch((err: Error) => setError(err.message));
@@ -42,13 +59,16 @@ export default function MePage() {
     api<{ listings: PendingListing[] }>("/api/organizer/pending")
       .then((data) => setPending(data.listings))
       .catch((err: Error) => setError(err.message));
+    api<{ members: Member[] }>("/api/organizer/members?unverified=1")
+      .then((data) => setUnverified(data.members))
+      .catch((err: Error) => setError(err.message));
   }, [me]);
 
   if (!me) return null;
 
   async function save() {
     try {
-      await api("/api/me", { method: "PATCH", body: JSON.stringify({ displayName: name, bio }) });
+      await api("/api/me", { method: "PATCH", body: JSON.stringify({ displayName: name, bio, phone }) });
       await refresh();
       setNote("Profile saved.");
     } catch (err) {
@@ -106,6 +126,36 @@ export default function MePage() {
     }
   }
 
+  async function reloadOrganizerLists() {
+    const pendingData = await api<{ listings: PendingListing[] }>("/api/organizer/pending");
+    setPending(pendingData.listings);
+    const unverifiedData = await api<{ members: Member[] }>("/api/organizer/members?unverified=1");
+    setUnverified(unverifiedData.members);
+    if (memberQuery.trim().length >= 2) {
+      const found = await api<{ members: Member[] }>(`/api/organizer/members?q=${encodeURIComponent(memberQuery.trim())}`);
+      setMembers(found.members);
+    }
+  }
+
+  async function setVerified(userId: string, verified: boolean) {
+    try {
+      await api("/api/organizer/verify", { method: "POST", body: JSON.stringify({ userId, verified }) });
+      setNote(verified ? "Marked called and verified." : "Verification removed.");
+      await reloadOrganizerLists();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update that neighbor.");
+    }
+  }
+
+  async function lookupMembers() {
+    try {
+      const found = await api<{ members: Member[] }>(`/api/organizer/members?q=${encodeURIComponent(memberQuery.trim())}`);
+      setMembers(found.members);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not look up that neighbor.");
+    }
+  }
+
   return (
     <main className="page">
       <h1>My profile</h1>
@@ -115,7 +165,7 @@ export default function MePage() {
         <Avatar name={me.displayName} photoId={me.photoId} large />
         <div>
           <strong>
-            <NameWithBadge name={me.displayName} organizer={me.isOrganizer} />
+            <NameWithBadge name={me.displayName} organizer={me.isOrganizer} verified={me.isVerified} />
           </strong>
           <div className="muted">{me.countyLabel}</div>
           <div>👍 {me.vouchCount} thumbs-up</div>
@@ -132,6 +182,10 @@ export default function MePage() {
       <label className="field">
         Short bio
         <textarea value={bio} onChange={(e) => setBio(e.target.value)} maxLength={280} />
+      </label>
+      <label className="field">
+        Phone (only your local organizer sees this, for a quick welcome call)
+        <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
       </label>
       <button className="btn btn-primary" type="button" onClick={save}>
         Save profile
@@ -173,6 +227,20 @@ export default function MePage() {
             {pending.map((item) => (
               <div key={item.id} className="card">
                 <p className="muted">{item.ownerName}</p>
+                {item.ownerPhone ? (
+                  <p>
+                    <a href={`tel:${item.ownerPhone.replace(/[^\d+]/g, "")}`}>{item.ownerPhone}</a>
+                  </p>
+                ) : (
+                  <p className="muted">No phone on file.</p>
+                )}
+                <button
+                  className="btn btn-secondary"
+                  type="button"
+                  onClick={() => setVerified(item.userId, !item.ownerIsVerified)}
+                >
+                  {item.ownerIsVerified ? "Undo called and verified" : "Called and verified"}
+                </button>
                 <h2>{item.title}</h2>
                 <p>{item.description}</p>
                 {item.reviewReason ? <p className="muted">{item.reviewReason}</p> : null}
@@ -201,6 +269,57 @@ export default function MePage() {
                     Reject
                   </button>
                 </div>
+              </div>
+            ))}
+          </section>
+        ) : null}
+        {me.isOrganizer ? (
+          <section>
+            <h2>Members not verified yet</h2>
+            {unverified.length === 0 ? <p className="muted">Every member with an account is verified.</p> : null}
+            {unverified.map((member) => (
+              <div key={member.id} className="card">
+                <strong>{member.displayName}</strong>
+                <div className="small muted">
+                  {member.email} · {member.countyLabel}
+                </div>
+                {member.phone ? (
+                  <p>
+                    <a href={`tel:${member.phone.replace(/[^\d+]/g, "")}`}>{member.phone}</a>
+                  </p>
+                ) : (
+                  <p className="muted">No phone on file.</p>
+                )}
+                <button className="btn btn-secondary" type="button" onClick={() => setVerified(member.id, true)}>
+                  Called and verified
+                </button>
+              </div>
+            ))}
+            <h2>Look up a member</h2>
+            <label className="field">
+              Email or name
+              <input type="search" value={memberQuery} onChange={(e) => setMemberQuery(e.target.value)} />
+            </label>
+            <button className="btn btn-secondary" type="button" onClick={lookupMembers}>
+              Look up neighbor
+            </button>
+            {members.map((member) => (
+              <div key={member.id} className="card">
+                <strong>{member.displayName}</strong>
+                <div className="small muted">
+                  {member.email} · {member.countyLabel}
+                  {member.verified ? " · Verified neighbor" : ""}
+                </div>
+                {member.phone ? (
+                  <p>
+                    <a href={`tel:${member.phone.replace(/[^\d+]/g, "")}`}>{member.phone}</a>
+                  </p>
+                ) : (
+                  <p className="muted">No phone on file.</p>
+                )}
+                <button className="btn btn-secondary" type="button" onClick={() => setVerified(member.id, !member.verified)}>
+                  {member.verified ? "Undo called and verified" : "Called and verified"}
+                </button>
               </div>
             ))}
           </section>

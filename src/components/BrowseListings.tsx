@@ -6,6 +6,7 @@ import { useMe } from "@/components/AuthGate";
 import { CountyPicker } from "@/components/CountyPicker";
 import { InstallBanner } from "@/components/InstallApp";
 import { Logo } from "@/components/Logo";
+import { ListingPhoto } from "@/components/ListingPhoto";
 import { NameWithBadge } from "@/components/OrganizerBadge";
 import { useSiteConfig } from "@/components/SiteConfigProvider";
 import { CATEGORIES } from "@/lib/categories";
@@ -22,6 +23,7 @@ type Listing = {
   isSample: boolean;
   ownerName: string;
   ownerIsOrganizer: boolean;
+  ownerIsVerified?: boolean;
 };
 
 export function BrowseListings() {
@@ -196,9 +198,9 @@ export function BrowseListings() {
       ) : null}
 
       {listings.map((item) => (
-        <Link key={item.id} href={`/listings/${item.id}`} className="card listing-card">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {item.photoId ? <img className="thumb" src={`/api/photos/${item.photoId}`} alt="" /> : null}
+        <div key={item.id} className="card listing-card">
+          {item.photoId ? <ListingPhoto photoId={item.photoId} alt={item.title} /> : null}
+          <Link href={`/listings/${item.id}`} className="listing-card">
           <div className="row" style={{ marginBottom: 8 }}>
             <span className={`badge ${item.kind === "have" ? "badge-have" : "badge-want"}`}>
               {item.kind === "have" ? "HAVE" : "WANT"}
@@ -209,9 +211,10 @@ export function BrowseListings() {
           <p className="small muted">
             {item.categoryLabel} · {item.countyLabel}
             <br />
-            <NameWithBadge name={item.ownerName} organizer={item.ownerIsOrganizer} /> · {formatDate(item.createdAt)}
+            <NameWithBadge name={item.ownerName} organizer={item.ownerIsOrganizer} verified={item.ownerIsVerified} /> · {formatDate(item.createdAt)}
           </p>
-        </Link>
+          </Link>
+        </div>
       ))}
     </main>
   );
