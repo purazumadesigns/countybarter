@@ -1,0 +1,142 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Avatar } from "@/components/Avatar";
+import { CountyPicker } from "@/components/CountyPicker";
+import { useMe } from "@/components/AuthGate";
+import { api, uploadPhoto } from "@/lib/client";
+import { InstallButton } from "@/components/InstallApp";
+import { NameWithBadge } from "@/components/OrganizerBadge";
+
+type Listing = { id: string; title: string; kind: string; isSample: boolean };
+
+export default function MePage() {
+  const { me, refresh } = useMe();
+  const [listings, setListings] = useState<Listing[]>([]);
+  const [bio, setBio] = useState("");
+  const [name, setName] = useState("");
+  const [picking, setPicking] = useState(false);
+  const [note, setNote] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!me) return;
+    setBio(me.bio);
+    setName(me.displayName);
+    api<{ listings: Listing[] }>("/api/listings?mine=1")
+      .then((data) => setListings(data.listings))
+      .catch((err: Error) => setError(err.message));
+  }, [me]);
+
+  if (!me) return null;
+
+  async function save() {
+    try {
+      await api("/api/me", { method: "PATCH", body: JSON.stringify({ displayName: name, bio }) });
+      await refresh();
+      setNote("Profile saved.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save.");
+    }
+  }
+
+  async function changePhoto(file: File | undefined) {
+    if (!file) return;
+    try {
+      const photoId = await uploadPhoto(file);
+      await api("/api/me", { method: "PATCH", body: JSON.stringify({ photoId }) });
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save photo.");
+    }
+  }
+
+  async function changeCounty(county: { fips: string; name: string; state: string }) {
+    await api("/api/me", { method: "PATCH", body: JSON.stringify({ countyFips: county.fips }) });
+    await refresh();
+    setPicking(false);
+  }
+
+  async function removeSamples() {
+    if (!confirm("Remove all sample listings? This cannot be undone.")) return;
+    await api("/api/samples/remove", { method: "POST" });
+    setNote("Sample listings were removed.");
+    const data = await api<{ listings: Listing[] }>("/api/listings?mine=1");
+    setListings(data.listings);
+  }
+
+  async function signOut() {
+    await api("/api/auth/signout", { method: "POST" });
+    window.location.href = "/";
+  }
+
+  return (
+    <main className="page">
+      <h1>My profile</h1>
+      {error ? <div className="error">{error}</div> : null}
+      {note ? <div className="ok">{note}</div> : null}
+      <div className="card row">
+        <Avatar name={me.displayName} photoId={me.photoId} large />
+        <div>
+          <strong>
+            <NameWithBadge name={me.displayName} organizer={me.isOrganizer} />
+          </strong>
+          <div className="muted">{me.countyLabel}</div>
+          <div>👍 {me.vouchCount} thumbs-up</div>
+        </div>
+      </div>
+      <label className="photo-pick">
+        Change photo
+        <input type="file" accept="image/*" hidden onChange={(e) => changePhoto(e.target.files?.[0])} />
+      </label>
+      <label className="field">
+        Name neighbors see
+        <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+      </label>
+      <label className="field">
+        Short bio
+        <textarea value={bio} onChange={(e) => setBio(e.target.value)} maxLength={280} />
+      </label>
+      <button className="btn btn-primary" type="button" onClick={save}>
+        Save profile
+      </button>
+      <button className="btn btn-secondary" type="button" onClick={() => setPicking((v) => !v)}>
+        Change my county
+      </button>
+      {picking ? <CountyPicker onPicked={changeCounty} /> : null}
+
+      <h2 style={{ marginTop: 20 }}>My listings</h2>
+      {listings.length === 0 ? <p className="muted">You have no open listings.</p> : null}
+      {listings.map((item) => (
+        <Link key={item.id} href={`/listings/${item.id}`} className="card" style={{ display: "block", textDecoration: "none", color: "inherit" }}>
+          <span className={`badge ${item.kind === "have" ? "badge-have" : "badge-want"}`}>
+            {item.kind === "have" ? "HAVE" : "WANT"}
+          </span>
+          <h2>{item.title}</h2>
+        </Link>
+      ))}
+
+      <div className="stack" style={{ marginTop: 16 }}>
+        <InstallButton />
+        {me.isOrganizer ? (
+          <Link className="btn btn-secondary" href="/help-sign-in">
+            Help a neighbor sign in
+          </Link>
+        ) : null}
+        <Link className="btn btn-secondary" href="/about">
+          About County Barter
+        </Link>
+        <Link className="btn btn-secondary" href="/guidelines">
+          Community guidelines
+        </Link>
+        <button className="btn btn-secondary" type="button" onClick={removeSamples}>
+          Remove sample listings
+        </button>
+        <button className="btn btn-ghost" type="button" onClick={signOut}>
+          Sign out
+        </button>
+      </div>
+    </main>
+  );
+}

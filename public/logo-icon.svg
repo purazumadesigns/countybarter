@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="County Barter">
+  <rect width="512" height="512" rx="96" fill="#f4ecdf"/>
+  <circle cx="392" cy="118" r="42" fill="#e2b15a"/>
+  <path d="M0 292c78-46 148-28 214-8 70 22 128 8 186-18 42-18 78-16 112-4v250H0V292z" fill="#8eae86"/>
+  <path d="M0 360c92-34 168-10 246 8 86 20 160-8 266-36v180H0V360z" fill="#2f5d3a"/>
+  <path d="M118 248 256 132l138 116v28H118v-28z" fill="#8f2f28"/>
+  <path d="M148 248h216v168H148V248z" fill="#b23a2f"/>
+  <path d="M232 292h48v124h-48V292z" fill="#f4ecdf"/>
+  <path d="M256 292v124" stroke="#8f2f28" stroke-width="8"/>
+  <path d="M232 354h48" stroke="#8f2f28" stroke-width="8"/>
+  <rect x="168" y="286" width="40" height="40" rx="4" fill="#f6e7c1"/>
+  <rect x="304" y="286" width="40" height="40" rx="4" fill="#f6e7c1"/>
+  <path d="M168 306h40M188 286v40M304 306h40M324 286v40" stroke="#b23a2f" stroke-width="5"/>
+</svg>

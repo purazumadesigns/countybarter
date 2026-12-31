@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Rolling hills, a red barn, and a garden">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e7c8"/>
+      <stop offset="1" stop-color="#f4ecdf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#sky)"/>
+  <circle cx="668" cy="78" r="36" fill="#e2b15a"/>
+  <path d="M0 210c90-50 170-28 250-8 96 24 150-18 230-36 78-18 150 8 320 42v212H0V210z" fill="#c5d7b8"/>
+  <path d="M0 268c110-36 190-8 280 10 108 22 176-24 280-18 90 6 150 28 240 18v142H0V268z" fill="#8eae86"/>
+  <path d="M0 330c120-28 210 6 320 16 130 12 210-30 480-8v82H0v-90z" fill="#2f5d3a"/>
+  <g transform="translate(78 148)">
+    <path d="M18 78 128 8l110 70v18H18V78z" fill="#8f2f28"/>
+    <path d="M42 78h172v112H42V78z" fill="#b23a2f"/>
+    <path d="M108 112h40v78h-40v-78z" fill="#f4ecdf"/>
+    <path d="M128 112v78M108 150h40" stroke="#8f2f28" stroke-width="6"/>
+    <rect x="58" y="108" width="28" height="28" rx="3" fill="#f6e7c1"/>
+    <rect x="170" y="108" width="28" height="28" rx="3" fill="#f6e7c1"/>
+  </g>
+  <g fill="#6b4a32">
+    <rect x="438" y="332" width="168" height="18" rx="4"/>
+    <rect x="438" y="354" width="168" height="14" rx="4"/>
+  </g>
+  <g fill="#3f734c">
+    <ellipse cx="462" cy="318" rx="14" ry="20"/>
+    <ellipse cx="498" cy="314" rx="13" ry="22"/>
+    <ellipse cx="534" cy="318" rx="14" ry="20"/>
+    <ellipse cx="570" cy="316" rx="12" ry="18"/>
+  </g>
+  <g fill="#b23a2f">
+    <circle cx="462" cy="300" r="6"/>
+    <circle cx="498" cy="294" r="6"/>
+    <circle cx="534" cy="300" r="6"/>
+  </g>
+  <g fill="#e2b15a">
+    <circle cx="570" cy="300" r="5"/>
+  </g>
+</svg>

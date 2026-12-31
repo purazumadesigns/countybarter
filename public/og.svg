@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="County Barter">
+  <rect width="1200" height="630" fill="#f4ecdf"/>
+  <circle cx="1040" cy="110" r="54" fill="#e2b15a"/>
+  <path d="M0 300c140-70 260-30 390-8 150 26 240-40 380-52 140-12 250 24 430 70v320H0V300z" fill="#c5d7b8"/>
+  <path d="M0 390c160-46 290-6 430 16 170 26 280-36 430-28 130 8 220 36 340 24v228H0V390z" fill="#8eae86"/>
+  <path d="M0 490c180-36 320 10 480 22 190 14 320-40 720-8v126H0V490z" fill="#2f5d3a"/>
+  <g transform="translate(120 250)">
+    <path d="M16 86 140 8l124 78v20H16V86z" fill="#8f2f28"/>
+    <path d="M44 86h192v130H44V86z" fill="#b23a2f"/>
+    <path d="M116 124h48v92h-48v-92z" fill="#f4ecdf"/>
+    <path d="M140 124v92M116 168h48" stroke="#8f2f28" stroke-width="7"/>
+    <rect x="64" y="118" width="32" height="32" rx="3" fill="#f6e7c1"/>
+    <rect x="184" y="118" width="32" height="32" rx="3" fill="#f6e7c1"/>
+  </g>
+  <text x="430" y="250" fill="#2f5d3a" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700">County</text>
+  <text x="430" y="350" fill="#2f5d3a" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700">Barter</text>
+  <text x="430" y="410" fill="#5d5348" font-family="Georgia, 'Times New Roman', serif" font-size="32">Share, swap, and barter with neighbors</text>
+</svg>
