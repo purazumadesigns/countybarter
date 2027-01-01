@@ -17,6 +17,9 @@ export default function GuidelinesPage() {
       <Link className="btn btn-secondary" href="/about">
         About {site.appName}
       </Link>
+      <Link className="btn btn-secondary" href="/mission">
+        Mission
+      </Link>
       <div className="card">
         <h2>Neighbors sharing and bartering</h2>
         <p>

@@ -51,6 +51,9 @@ export default function AboutPage() {
         <strong>{site.aboutSignoff}</strong>
       </p>
       <p>
+        <Link href="/mission">Read our mission</Link>
+      </p>
+      <p>
         <Link href="/sites">County Barter sites</Link>
       </p>
       <p>

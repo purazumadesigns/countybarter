@@ -18,7 +18,11 @@ export function SiteFooter() {
 
   return (
     <footer className={`site-footer${hideNav ? "" : " with-nav"}`}>
-      <Link href="/sites">County Barter sites</Link>
+      <p className="site-footer-links">
+        <Link href="/about">About</Link>
+        <Link href="/mission">Mission</Link>
+        <Link href="/sites">County Barter sites</Link>
+      </p>
       <p className="site-version">
         <a href={OFFICIAL_REPO}>Official County Barter v{APP_VERSION}</a>
       </p>

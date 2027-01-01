@@ -76,6 +76,9 @@ export function Landing() {
         <Link className="btn btn-secondary" href="/about">
           About {site.appName}
         </Link>
+        <Link className="btn btn-secondary" href="/mission">
+          Mission
+        </Link>
         <Link className="btn btn-ghost" href="/guidelines">
           Read the community guidelines
         </Link>

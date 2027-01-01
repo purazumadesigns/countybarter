@@ -2,6 +2,10 @@
 
 Official County Barter versions are listed here. The current version is in `package.json`.
 
+## Unreleased
+
+- Mission page: Our Mission, with links from About, the main pages, and the footer.
+
 ## 1.0.0
 
 Governance for the open-source County Barter network, so people can tell which code is the genuine official version.

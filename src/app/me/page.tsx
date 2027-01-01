@@ -327,6 +327,9 @@ export default function MePage() {
         <Link className="btn btn-secondary" href="/about">
           About County Barter
         </Link>
+        <Link className="btn btn-secondary" href="/mission">
+          Mission
+        </Link>
         <Link className="btn btn-secondary" href="/guidelines">
           Community guidelines
         </Link>

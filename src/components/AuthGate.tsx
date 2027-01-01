@@ -38,6 +38,7 @@ const OPEN = new Set([
   "/reset-password",
   "/guidelines",
   "/about",
+  "/mission",
   "/sites",
   "/governance",
 ]);
